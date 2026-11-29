@@ -4,8 +4,7 @@ A personal Telegram AI agent that runs on **Cloudflare Workers**. It connects to
 
 > [فارسی](README-fa.md)
 
-<!-- Replace YOUR_GITHUB_USERNAME/YOUR_REPOSITORY after creating the GitHub repository. -->
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ArshiaGalaxy/Telegram-AI-Agent-Cloudflare)
 
 ## Features
 
@@ -41,18 +40,20 @@ Cloudflare plan limits apply. The Worker does not make an LLM provider free; pro
 
 ### Option A — Deploy button
 
-1. Replace `YOUR_GITHUB_USERNAME/YOUR_REPOSITORY` in the Deploy button URL in this README with the actual public GitHub repository path.
-2. Push this project to GitHub.
-3. Click **Deploy to Cloudflare** and follow Cloudflare's import/deployment flow.
-4. After the Worker is created, complete the KV and secret configuration below. The button does not create your Telegram bot or provider credentials for you.
+1. Click **Deploy to Cloudflare** and sign in to Cloudflare/GitHub when prompted.
+2. Review the Worker name and repository settings, then complete the deployment flow. Cloudflare reads `wrangler.toml` and can provision the two KV namespaces declared by this project.
+3. After deployment, add the four required Worker secrets (`BOT_TOKEN`, `ADMIN_PASSWORD`, `ALLOWED_USER_ID`, and `WEBHOOK_SECRET`) in the Worker Settings → Variables and Secrets area.
+4. Continue with [Configure Telegram](#configure-telegram) to set the webhook and finish setup.
+
+The button imports the public repository into your GitHub account and deploys it through Workers Builds. It does **not** create a Telegram bot, generate credentials, or configure your LLM provider. Keep all secrets private.
 
 ### Option B — Wrangler CLI
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
+git clone https://github.com/ArshiaGalaxy/Telegram-AI-Agent-Cloudflare.git
+cd Telegram-AI-Agent-Cloudflare
 npm install -g wrangler
 wrangler login
 ```
