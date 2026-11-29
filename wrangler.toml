@@ -1,0 +1,20 @@
+name = "telegram-ai-agent"
+main = "worker.js"
+compatibility_date = "2024-12-01"
+
+[triggers]
+crons = ["* * * * *"]
+
+# Create these namespaces first:
+# npx wrangler kv namespace create CONFIG_DB
+# npx wrangler kv namespace create MEMORY_DB
+#
+# Then replace the placeholder IDs below with the IDs returned by Wrangler.
+
+[[kv_namespaces]]
+binding = "CONFIG_DB"
+id = "REPLACE_WITH_CONFIG_DB_ID"
+
+[[kv_namespaces]]
+binding = "MEMORY_DB"
+id = "REPLACE_WITH_MEMORY_DB_ID"
