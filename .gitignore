@@ -1,7 +1,22 @@
+# Cloudflare Wrangler
 .wrangler/
 .dev.vars
-.env
-.env.*
+.dev.vars.*
+wrangler.toml.bak
+
+# Node (only for local tooling; the worker itself has no dependencies)
 node_modules/
+npm-debug.log*
+package-lock.json
+yarn.lock
+
+# Editors & OS
+.idea/
+.vscode/
 .DS_Store
+Thumbs.db
+*.swp
+
+# Logs & temp
 *.log
+tmp/

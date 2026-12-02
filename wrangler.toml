@@ -1,20 +1,42 @@
+# =====================================================================
+# نمونهٔ wrangler.toml برای ربات هوشمند تک‌کاربره (تلگرام + بله) + Mini App
+# ---------------------------------------------------------------------
+# Secretها در این فایل نوشته نمی‌شوند؛ با این دستورها جداگانه تنظیم کن:
+#   wrangler secret put BOT_TOKEN          # توکن ربات از BotFather
+#   wrangler secret put ADMIN_PASSWORD     # رمز ورود /setup و Mini App
+#   wrangler secret put ALLOWED_USER_ID    # شناسهٔ عددی کاربر مجاز (مثلاً از @userinfobot)
+#   wrangler secret put WEBHOOK_SECRET     # یک رشتهٔ تصادفی قوی (مثلاً خروجی: openssl rand -hex 32)
+#
+# اختیاری — فقط اگر بخواهی توکن بله را به‌جای پنل مدیریت با Secret بدهی:
+#   wrangler secret put BALE_TOKEN         # توکن ربات بله (از @BotFather داخل بله)
+#   wrangler secret put BALE_USER_ID       # شناسهٔ عددی ادمین بله (از دستور /id در ربات بله)
+# (اگر در پنل مدیریت ذخیره شوند، مقدار پنل بر این دو Secret اولویت دارد.)
+# =====================================================================
+
 name = "telegram-ai-agent"
 main = "worker.js"
-compatibility_date = "2024-12-01"
+compatibility_date = "2024-09-23"
 
+# نکته دربارهٔ فلگ global_fetch_strictly_public:
+# این فلگ در نسخه‌های فعلی wrangler و داشبورد برای همه در دسترس نیست؛ به آن
+# «نیازی نیست» و عمداً از این فایل حذف شده است. مکانیزم «ادامهٔ اجرای پیام‌های
+# طولانی» اگر درخواست داخلی به خودِ ورکر روی workers.dev رد شود (خطای 1042)،
+# به‌طور خودکار توسط cron (هر ~۶۰ ثانیه، نگهبان watchdog) از همان نقطه ادامه
+# پیدا می‌کند — کمی کندتر اما کامل و بدون توقف بی‌صدا. اگر روی دامنهٔ سفارشی
+# مستقر می‌شوی، درخواست داخلی همیشه کار می‌کند و ادامهٔ اجرا آنی است.
+
+# Cron هر ۱ دقیقه: بررسی و ارسال پست‌های زمان‌بندی‌شده (به وقت ایران در کد مدیریت می‌شود)
 [triggers]
 crons = ["* * * * *"]
 
-# Create these namespaces first:
-# npx wrangler kv namespace create CONFIG_DB
-# npx wrangler kv namespace create MEMORY_DB
-#
-# Then replace the placeholder IDs below with the IDs returned by Wrangler.
-
+# KV شمارهٔ ۱: تنظیمات خصوصی (Providerها، API Keyها، مدل فعال، System Prompt، channel_id)
+# شناسه را از خروجی این دستور بردار:  wrangler kv namespace create CONFIG_DB
 [[kv_namespaces]]
 binding = "CONFIG_DB"
-id = "REPLACE_WITH_CONFIG_DB_ID"
+id = "<ID_KV_CONFIG_DB را اینجا بگذار>"
 
+# KV شمارهٔ ۲: حافظهٔ ربات (تاریخچهٔ کوتاه‌مدت، حافظهٔ بلندمدت، اقدامات در انتظار تأیید، پست‌های زمان‌بندی‌شده)
+# شناسه را از خروجی این دستور بردار:  wrangler kv namespace create MEMORY_DB
 [[kv_namespaces]]
 binding = "MEMORY_DB"
-id = "REPLACE_WITH_MEMORY_DB_ID"
+id = "<ID_KV_MEMORY_DB را اینجا بگذار>"
